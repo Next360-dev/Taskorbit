@@ -1,174 +1,74 @@
-.app-container {
-  display: grid;
-  grid-template-columns: 280px 1fr;
-  grid-template-rows: 1fr;
+.app-layout {
+  display: flex;
   min-height: 100vh;
-  background: var(--primary-bg);
-  transition: grid-template-columns 0.3s ease;
+  background: #EDF8FC;
+}
+
+.app-sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  width: 280px;
+  z-index: 100;
+  transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
   
-  &.sidebar-collapsed {
-    grid-template-columns: 80px 1fr;
+  &.collapsed {
+    width: 80px;
   }
 }
 
-.sidebar {
-  grid-column: 1;
-  grid-row: 1;
-  z-index: 100;
-  transition: all 0.3s ease;
-}
-
-.main-content {
-  grid-column: 2;
-  grid-row: 1;
+.app-main {
+  flex: 1;
+  margin-left: 280px;
   display: flex;
   flex-direction: column;
-  overflow: hidden;
-  min-width: 0; // Prevents overflow issues
+  min-height: 100vh;
+  transition: margin-left 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  
+  &.sidebar-collapsed {
+    margin-left: 80px;
+  }
 }
 
-.header {
-  flex-shrink: 0;
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
   height: 70px;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  flex-shrink: 0;
 }
 
-.content-area {
+.app-content {
   flex: 1;
-  padding: var(--space-xl);
   overflow-y: auto;
-  scrollbar-width: thin;
-  scrollbar-color: rgba(255, 255, 255, 0.3) transparent;
-  
-  &::-webkit-scrollbar {
-    width: 6px;
-  }
-  
-  &::-webkit-scrollbar-track {
-    background: transparent;
-  }
-  
-  &::-webkit-scrollbar-thumb {
-    background: rgba(255, 255, 255, 0.3);
-    border-radius: 3px;
-  }
+  background: #EDF8FC;
 }
 
-// Responsive Breakpoints
+// Mobile responsiveness
 @media (max-width: 1024px) {
-  .app-container {
-    grid-template-columns: 1fr;
-    grid-template-rows: auto 1fr;
-  }
-  
-  .sidebar {
-    position: fixed;
-    top: 0;
+  .app-sidebar {
     left: -280px;
-    width: 280px;
-    height: 100vh;
-    z-index: 1000;
-    transition: left 0.3s ease;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
     
     &.mobile-open {
       left: 0;
-      box-shadow: var(--shadow-xl);
     }
-  }
-  
-  .main-content {
-    grid-column: 1;
-    grid-row: 2;
-  }
-  
-  .content-area {
-    padding: var(--space-lg);
-  }
-}
-
-@media (max-width: 768px) {
-  .content-area {
-    padding: var(--space-md);
-  }
-}
-
-@media (max-width: 480px) {
-  .content-area {
-    padding: var(--space-sm);
-  }
-}
-
-.app-layout {
-    display: flex;
-    min-height: 100vh;
-    background: var(--primary-bg);
-  }
-  
-  .app-sidebar {
-    position: fixed;
-    top: 0;
-    left: 0;
-    height: 100vh;
-    width: 280px;
-    z-index: 100;
-    transition: width 0.3s ease;
     
     &.collapsed {
-      width: 80px;
+      left: -80px;
     }
   }
   
   .app-main {
-    flex: 1;
-    margin-left: 280px; // Account for fixed sidebar width
-    display: flex;
-    flex-direction: column;
-    min-height: 100vh;
-    transition: margin-left 0.3s ease;
+    margin-left: 0;
     
     &.sidebar-collapsed {
-      margin-left: 80px; // Adjust for collapsed sidebar
+      margin-left: 0;
     }
   }
-  
-  .app-header {
-    position: sticky;
-    top: 0;
-    z-index: 50;
-    height: 70px;
-    background: rgba(255, 255, 255, 0.95);
-    backdrop-filter: blur(10px);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-    flex-shrink: 0;
-  }
-  
-  .app-content {
-    flex: 1;
-    overflow-y: auto;
-    padding: 0; // Remove padding here, let individual pages handle it
-  }
-  
-  // Mobile responsiveness
-  @media (max-width: 1024px) {
-    .app-sidebar {
-      left: -280px; // Hide sidebar off-screen
-      box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
-      
-      &.mobile-open {
-        left: 0; // Show sidebar
-      }
-      
-      &.collapsed {
-        left: -80px; // Hide collapsed sidebar too
-      }
-    }
-    
-    .app-main {
-      margin-left: 0; // No margin on mobile
-      
-      &.sidebar-collapsed {
-        margin-left: 0;
-      }
-    }
-  }
+}
   

@@ -1,1 +1,3 @@
-<app-main-layout></app-main-layout>
+<!-- Conditional Layout Based on Route -->
+<app-auth-layout *ngIf="isAuthRoute"></app-auth-layout>
+<app-main-layout *ngIf="!isAuthRoute"></app-main-layout>

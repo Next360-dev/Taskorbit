@@ -3,6 +3,7 @@ import { Router, NavigationEnd, RouterLink } from '@angular/router';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { AuthService, User } from '../../auth/auth';
+import { NotificationService } from '../../services/notification.service';
 import { filter } from 'rxjs/operators';
 
 interface Notification {
@@ -65,6 +66,7 @@ export class Header implements OnInit {
   constructor(
     private router: Router,
     private authService: AuthService,
+    private notificationService: NotificationService,
     @Inject(PLATFORM_ID) private platformId: Object
   ) {}
 
@@ -114,6 +116,7 @@ export class Header implements OnInit {
       // Apply theme to document
       document.documentElement.setAttribute('data-theme', this.isDarkMode ? 'dark' : 'light');
     }
+    this.notificationService.info('Theme changed to ' + (this.isDarkMode ? 'dark' : 'light') + ' mode');
   }
 
   hideSearchResults() {

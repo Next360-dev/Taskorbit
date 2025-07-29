@@ -35,25 +35,56 @@
   <!-- Stats Grid -->
   <div class="stats-section">
     <div class="stats-grid">
-      <div class="stat-card" *ngFor="let stat of dashboardStats" [attr.data-type]="stat.type">
-        <div class="stat-icon-wrapper">
-          <div class="stat-icon">{{ stat.icon }}</div>
-        </div>
-        <div class="stat-content">
-          <h3 class="stat-title">{{ stat.title }}</h3>
-          <div class="stat-value">{{ stat.value }}</div>
-          <div class="stat-change" [class]="stat.trend">
-            <span class="trend-icon">{{ getTrendIcon(stat.trend) }}</span>
-            <span class="trend-text">{{ stat.change }}</span>
+      <ng-container *ngIf="isLoading">
+        <app-loading-skeleton type="stats" *ngFor="let i of [1,2,3,4]"></app-loading-skeleton>
+      </ng-container>
+      <ng-container *ngIf="!isLoading">
+        <div *ngFor="let stat of dashboardStats" class="stat-card fade-in" [attr.data-type]="stat.type">
+          <div class="stat-icon-wrapper">
+            <div class="stat-icon">{{ stat.icon }}</div>
+          </div>
+          <div class="stat-content">
+            <h3 class="stat-title">{{ stat.title }}</h3>
+            <div class="stat-value">{{ stat.value }}</div>
+            <div class="stat-change" [class]="stat.trend">
+              <span class="trend-icon">{{ getTrendIcon(stat.trend) }}</span>
+              <span class="trend-text">{{ stat.change }}</span>
+            </div>
           </div>
         </div>
-      </div>
+      </ng-container>
     </div>
   </div>
 
   <!-- Main Content -->
   <div class="content-section">
     <div class="content-grid">
+      <!-- Recent Tasks -->
+      <div class="tasks-section">
+        <div class="section-card">
+          <div class="section-header">
+            <div class="section-title">
+              <h3>Recent Tasks</h3>
+              <span class="task-count">{{ recentTasks.length }} tasks</span>
+            </div>
+            <button class="view-all-btn" (click)="onQuickAction({label: 'View All Tasks'})">View All</button>
+          </div>
+          
+          <div class="tasks-list">
+            <ng-container *ngIf="isLoading">
+              <app-loading-skeleton type="task-card" *ngFor="let i of [1,2,3]"></app-loading-skeleton>
+            </ng-container>
+            <ng-container *ngIf="!isLoading">
+              <app-task-card 
+                *ngFor="let task of recentTasks" 
+                [task]="task"
+                (cardClick)="onTaskCardClick($event)">
+              </app-task-card>
+            </ng-container>
+          </div>
+        </div>
+      </div>
+
       <!-- Activity Feed -->
       <div class="activity-section">
         <div class="section-card">
@@ -98,7 +129,7 @@
             <h3 class="section-title">Quick Actions</h3>
           </div>
           <div class="quick-actions-grid">
-            <button class="quick-action-item" *ngFor="let action of quickActions">
+            <button class="quick-action-item" *ngFor="let action of quickActions" (click)="onQuickAction(action)">
               <div class="action-icon">{{ action.icon }}</div>
               <span class="action-label">{{ action.label }}</span>
             </button>

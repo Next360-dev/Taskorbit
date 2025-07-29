@@ -1,0 +1,56 @@
+.auth-layout {
+  min-height: 100vh;
+  width: 100%;
+  position: relative;
+  overflow-x: hidden;
+  
+  // Ensure full viewport coverage
+  display: flex;
+  flex-direction: column;
+  
+  // Clean, minimal styling for auth pages
+  background: linear-gradient(135deg, #EDF8FC 0%, #E0F2FE 100%);
+  
+  // Subtle background pattern
+  &::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: 
+      radial-gradient(circle at 20% 20%, rgba(79, 70, 229, 0.03) 0%, transparent 50%),
+      radial-gradient(circle at 80% 80%, rgba(124, 58, 237, 0.03) 0%, transparent 50%),
+      radial-gradient(circle at 40% 60%, rgba(16, 185, 129, 0.02) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+  }
+  
+  // Ensure content is above background
+  > * {
+    position: relative;
+    z-index: 1;
+  }
+}
+
+// Remove any potential margins/padding from global styles
+* {
+  box-sizing: border-box;
+}
+
+// Ensure no scrollbars appear unnecessarily
+html, body {
+  overflow-x: hidden;
+}
+
+// Mobile optimization
+@media (max-width: 768px) {
+  .auth-layout {
+    padding: 0;
+    
+    &::before {
+      background-size: 150px 150px, 200px 200px, 180px 180px;
+    }
+  }
+}

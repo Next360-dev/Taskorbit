@@ -1,7 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { Card } from '../../shared/card/card';
 
 export interface Project {
   id: number;
@@ -19,9 +18,10 @@ export interface Project {
 
 @Component({
   selector: 'app-projects',
+  standalone: true,
   templateUrl: './projects.html',
   styleUrls: ['./projects.scss'],
-  imports: [Card, CommonModule, FormsModule]
+  imports: [CommonModule, FormsModule]
 })
 export class ProjectsComponent implements OnInit {
   

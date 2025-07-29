@@ -1,175 +1,1031 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss/base";
+@import "tailwindcss/components";
+@import "tailwindcss/utilities";
+@import "ngx-toastr/toastr";
+@import "./variables.css";
 
-// Custom Taskorbit utilities and components
-@layer base {
-  * {
-    @apply box-border;
+// =============================================================================
+// TASKORBIT GLOBAL STYLES
+// =============================================================================
+
+// -----------------------------------------------------------------------------
+// Base Layer - Global resets and defaults
+// -----------------------------------------------------------------------------
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  height: 100%;
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: #edf8fc;
+  color: #1f2937;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.625;
+  font-size: 0.875rem;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+// Focus styles for accessibility
+*:focus {
+  outline: none;
+}
+
+*:focus-visible {
+  outline: 2px solid #4f46e5;
+  outline-offset: 2px;
+}
+
+// -----------------------------------------------------------------------------
+// Components Layer - Reusable component styles
+// -----------------------------------------------------------------------------
+
+// ===========================================================================
+// LAYOUT COMPONENTS
+// ===========================================================================
+
+.container {
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+  max-width: 1200px;
+
+  @media (min-width: 640px) {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
   }
-  
-  body {
-    @apply bg-taskorbit-primary-bg text-taskorbit-text-primary font-sans;
-    @apply m-0 p-0 leading-relaxed text-sm;
-  }
-  
-  html, body {
-    @apply h-full;
+
+  @media (min-width: 1024px) {
+    padding-left: 2rem;
+    padding-right: 2rem;
   }
 }
 
-@layer components {
-  // Glass effect component classes
-  .glass-card {
-    @apply bg-taskorbit-glass-white backdrop-blur-glass rounded-glass;
-    @apply border border-taskorbit-glass-border shadow-glass;
-    @apply transition-all duration-300 ease-out;
-    
-    &:hover {
-      @apply -translate-y-0.5 shadow-glass-lg;
+.page-container {
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 1.5rem 1rem;
+  max-width: 1200px;
+
+  @media (min-width: 640px) {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+
+  @media (min-width: 1024px) {
+    padding: 2rem;
+  }
+}
+
+.page-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+
+  @media (min-width: 640px) {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .page-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #1f2937;
+    margin: 0;
+
+    @media (min-width: 1024px) {
+      font-size: 1.875rem;
+    }
+  }
+
+  .page-subtitle {
+    font-size: 0.875rem;
+    color: #6b7280;
+
+    @media (min-width: 640px) {
+      font-size: 1rem;
+    }
+  }
+}
+
+// ===========================================================================
+// GLASS MORPHISM COMPONENTS
+// ===========================================================================
+
+.glass-card {
+  position: relative;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease-out;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    background: linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.1),
+      rgba(255, 255, 255, 0.05)
+    );
+  }
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+    background: rgba(255, 255, 255, 0.9);
+
+    &::before {
+      opacity: 1;
+    }
+  }
+
+  // Variants
+  &.glass-elevated {
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+    transform: translateY(-4px);
+  }
+
+  &.glass-interactive {
+    cursor: pointer;
+
+    &:active {
+      transform: translateY(0);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    }
+  }
+
+  &.glass-subtle {
+    background: rgba(255, 255, 255, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  }
+}
+
+// ===========================================================================
+// BUTTON COMPONENTS
+// ===========================================================================
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.25rem;
+  border-radius: 0.75rem;
+  font-weight: 500;
+  font-size: 0.875rem;
+  border: 0;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.2s ease-out;
+
+  &:focus {
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.5);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+
+  // Primary button
+  &.btn-primary {
+    background: linear-gradient(135deg, #4f46e5, #7c3aed);
+    color: white;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+
+    &:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+      background: linear-gradient(135deg, #4338ca, #6d28d9);
+    }
+  }
+
+  // Glass button
+  &.btn-glass {
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #1f2937;
+
+    &:hover:not(:disabled) {
+      transform: translateY(-2px);
       background: rgba(255, 255, 255, 0.9);
     }
-    
-    &.card-elevated {
-      @apply shadow-glass-xl -translate-y-1;
-    }
-    
-    &.card-interactive {
-      @apply cursor-pointer;
-      
-      &:active {
-        @apply translate-y-0 shadow-glass;
-      }
+  }
+
+  // Secondary button
+  &.btn-secondary {
+    background: #f3f4f6;
+    color: #374151;
+    border: 1px solid #d1d5db;
+
+    &:hover:not(:disabled) {
+      background: #e5e7eb;
+      transform: translateY(-2px);
     }
   }
-  
-  // Button components
-  .btn {
-    @apply inline-flex items-center justify-center gap-2;
-    @apply px-5 py-3 rounded-xl font-medium text-sm cursor-pointer;
-    @apply transition-all duration-200 ease-out;
-    @apply border-0 no-underline;
-    
-    &.btn-primary {
-      @apply bg-gradient-to-r from-taskorbit-accent-primary to-taskorbit-accent-secondary;
-      @apply text-white shadow-glass;
-      
-      &:hover {
-        @apply -translate-y-0.5 shadow-glass-lg;
-      }
+
+  // Outline button
+  &.btn-outline {
+    background: transparent;
+    border: 2px solid #4f46e5;
+    color: #4f46e5;
+
+    &:hover:not(:disabled) {
+      background: #4f46e5;
+      color: white;
+      transform: translateY(-2px);
     }
-    
-    &.btn-glass {
-      @apply bg-taskorbit-glass-white backdrop-blur-glass;
-      @apply border border-taskorbit-glass-border text-taskorbit-text-primary;
-      
-      &:hover {
-        background: rgba(255, 255, 255, 0.9);
-      }
-    }
-    
+  }
+
+  // Size variants
+  &.btn-sm {
+    padding: 0.5rem 0.75rem;
+    font-size: 0.75rem;
+    border-radius: 0.5rem;
+  }
+
+  &.btn-lg {
+    padding: 1rem 2rem;
+    font-size: 1rem;
+    border-radius: 1rem;
+  }
+
+  &.btn-xl {
+    padding: 1.25rem 2.5rem;
+    font-size: 1.125rem;
+    border-radius: 1rem;
+  }
+
+  // Icon only button
+  &.btn-icon {
+    padding: 0.5rem;
+    border-radius: 0.5rem;
+
     &.btn-sm {
-      @apply px-4 py-2 text-xs;
+      padding: 0.375rem;
     }
-    
+
     &.btn-lg {
-      @apply px-6 py-4 text-base;
-    }
-  }
-  
-  // Page layout components
-  .page-container {
-    @apply max-w-7xl mx-auto;
-  }
-  
-  .page-header {
-    @apply flex justify-between items-center mb-8;
-    
-    h1 {
-      @apply text-3xl font-bold text-taskorbit-text-primary m-0;
-    }
-  }
-  
-  // Form components
-  .form-group {
-    @apply mb-5;
-    
-    label {
-      @apply block mb-1.5 font-medium text-taskorbit-text-primary text-sm;
-    }
-    
-    input, select, textarea {
-      @apply w-full px-4 py-3 border border-gray-200 rounded-lg text-sm;
-      @apply transition-colors duration-200 ease-out;
-      @apply focus:outline-none focus:border-taskorbit-accent-primary;
-      @apply focus:ring-2 focus:ring-taskorbit-accent-primary focus:ring-opacity-20;
-    }
-    
-    textarea {
-      @apply resize-y min-h-20;
-    }
-  }
-  
-  // Dashboard specific components
-  .stats-grid {
-    @apply grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8;
-  }
-  
-  .stat-card {
-    @apply glass-card p-6 text-center;
-    
-    .stat-header {
-      @apply flex items-center justify-center gap-3 mb-4;
-      
-      .stat-icon {
-        @apply text-2xl;
-      }
-      
-      .stat-title {
-        @apply text-sm font-medium text-taskorbit-text-secondary m-0;
-      }
-    }
-    
-    .stat-value {
-      @apply text-4xl font-bold text-taskorbit-text-primary mb-3 leading-none;
-    }
-    
-    .stat-change {
-      @apply flex items-center justify-center gap-1 text-xs font-medium;
-      
-      &.up { @apply text-green-600; }
-      &.down { @apply text-red-500; }
-      &.neutral { @apply text-taskorbit-text-secondary; }
+      padding: 0.75rem;
     }
   }
 }
 
-@layer utilities {
-  // Custom utility classes
-  .text-gradient {
-    @apply bg-gradient-to-r from-taskorbit-accent-primary to-taskorbit-accent-secondary;
-    @apply bg-clip-text text-transparent;
+// ===========================================================================
+// FORM COMPONENTS
+// ===========================================================================
+
+.form-group {
+  margin-bottom: 1.5rem;
+
+  &:last-child {
+    margin-bottom: 0;
   }
-  
-  .border-gradient {
-    border-image: linear-gradient(135deg, #4f46e5, #7c3aed) 1;
+
+  .form-label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    color: #1f2937;
+    font-size: 0.875rem;
+
+    &.required::after {
+      content: " *";
+      color: #ef4444;
+    }
   }
-  
-  // Scrollbar utilities
-  .scrollbar-thin {
-    scrollbar-width: thin;
-    scrollbar-color: rgba(255, 255, 255, 0.3) transparent;
+
+  .form-help {
+    margin-top: 0.25rem;
+    font-size: 0.75rem;
+    color: #6b7280;
   }
-  
-  .scrollbar-thin::-webkit-scrollbar {
-    @apply w-1.5;
-  }
-  
-  .scrollbar-thin::-webkit-scrollbar-track {
-    @apply bg-transparent;
-  }
-  
-  .scrollbar-thin::-webkit-scrollbar-thumb {
-    @apply bg-white bg-opacity-30 rounded;
+
+  .form-error {
+    margin-top: 0.25rem;
+    font-size: 0.75rem;
+    color: #dc2626;
   }
 }
+
+.form-input {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+  border: 1px solid #d1d5db;
+  background: white;
+  transition: all 0.2s ease-out;
+
+  &::placeholder {
+    color: #9ca3af;
+  }
+
+  &:focus {
+    outline: none;
+    border-color: #4f46e5;
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+  }
+
+  &:disabled {
+    background: #f9fafb;
+    color: #6b7280;
+    cursor: not-allowed;
+  }
+
+  &.error {
+    border-color: #f87171;
+
+    &:focus {
+      border-color: #ef4444;
+      box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+    }
+  }
+
+  &.success {
+    border-color: #34d399;
+
+    &:focus {
+      border-color: #10b981;
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+    }
+  }
+}
+
+.form-select {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+  border: 1px solid #d1d5db;
+  background: white;
+  transition: all 0.2s ease-out;
+  cursor: pointer;
+
+  &:not([multiple]) {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='m6 8 4 4 4-4'/%3e%3c/svg%3e");
+    background-position: right 0.5rem center;
+    background-repeat: no-repeat;
+    background-size: 1.5em 1.5em;
+    padding-right: 2.5rem;
+  }
+
+  &:focus {
+    outline: none;
+    border-color: #4f46e5;
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+  }
+}
+
+.form-textarea {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+  border: 1px solid #d1d5db;
+  background: white;
+  transition: all 0.2s ease-out;
+  resize: vertical;
+  min-height: 6rem;
+
+  &:focus {
+    outline: none;
+    border-color: #4f46e5;
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+  }
+}
+
+.form-checkbox,
+.form-radio {
+  width: 1rem;
+  height: 1rem;
+  border-radius: 0.25rem;
+  border: 1px solid #d1d5db;
+  color: #4f46e5;
+  transition: all 0.2s ease;
+
+  &:focus {
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+    outline: none;
+  }
+}
+
+.form-radio {
+  border-radius: 50%;
+}
+
+// ===========================================================================
+// CARD COMPONENTS
+// ===========================================================================
+
+.card {
+  background: white;
+  border-radius: 0.75rem;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  transition: all 0.2s ease;
+
+  &:hover {
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  }
+
+  .card-header {
+    padding: 1.5rem;
+    border-bottom: 1px solid #f3f4f6;
+
+    .card-title {
+      font-size: 1.125rem;
+      font-weight: 600;
+      color: #1f2937;
+      margin: 0;
+    }
+
+    .card-subtitle {
+      font-size: 0.875rem;
+      color: #6b7280;
+      margin-top: 0.25rem;
+    }
+  }
+
+  .card-body {
+    padding: 1.5rem;
+  }
+
+  .card-footer {
+    padding: 1.5rem;
+    border-top: 1px solid #f3f4f6;
+    background: #f9fafb;
+    border-bottom-left-radius: 0.75rem;
+    border-bottom-right-radius: 0.75rem;
+  }
+}
+
+// ===========================================================================
+// DASHBOARD COMPONENTS
+// ===========================================================================
+
+.stats-grid {
+  display: grid;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+  grid-template-columns: 1fr;
+
+  @media (min-width: 640px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @media (min-width: 1024px) {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.stat-card {
+  position: relative;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  padding: 1.5rem;
+  text-align: center;
+
+  .stat-icon {
+    width: 3rem;
+    height: 3rem;
+    margin: 0 auto 1rem;
+    border-radius: 0.5rem;
+    background: linear-gradient(135deg, #4f46e5, #7c3aed);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.25rem;
+  }
+
+  .stat-value {
+    font-size: 1.875rem;
+    font-weight: 700;
+    color: #1f2937;
+    margin-bottom: 0.5rem;
+
+    @media (min-width: 1024px) {
+      font-size: 2.25rem;
+    }
+  }
+
+  .stat-label {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #6b7280;
+  }
+
+  .stat-change {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem;
+    margin-top: 0.5rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+
+    &.positive {
+      color: #059669;
+    }
+
+    &.negative {
+      color: #dc2626;
+    }
+
+    &.neutral {
+      color: #6b7280;
+    }
+  }
+}
+
+// ===========================================================================
+// NAVIGATION COMPONENTS
+// ===========================================================================
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  color: #6b7280;
+  margin-bottom: 1rem;
+
+  .breadcrumb-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+
+    &:not(:last-child)::after {
+      content: "/";
+      color: #9ca3af;
+    }
+
+    &:last-child {
+      color: #1f2937;
+      font-weight: 500;
+    }
+
+    a {
+      color: #6b7280;
+      text-decoration: none;
+      transition: color 0.2s ease;
+
+      &:hover {
+        color: #4f46e5;
+      }
+    }
+  }
+}
+
+// ===========================================================================
+// ALERT COMPONENTS
+// ===========================================================================
+
+.alert {
+  padding: 1rem;
+  border-radius: 0.5rem;
+  border-left: 4px solid;
+
+  .alert-title {
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+  }
+
+  .alert-message {
+    font-size: 0.875rem;
+  }
+
+  &.alert-info {
+    background: #eff6ff;
+    border-color: #60a5fa;
+    color: #1e40af;
+  }
+
+  &.alert-success {
+    background: #f0fdf4;
+    border-color: #34d399;
+    color: #166534;
+  }
+
+  &.alert-warning {
+    background: #fffbeb;
+    border-color: #fbbf24;
+    color: #92400e;
+  }
+
+  &.alert-error {
+    background: #fef2f2;
+    border-color: #f87171;
+    color: #991b1b;
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Utilities Layer - Custom utility classes
+// -----------------------------------------------------------------------------
+
+// Text utilities
+.text-gradient {
+  background: linear-gradient(135deg, #4f46e5, #7c3aed);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+// Border utilities
+.border-gradient {
+  border-image: linear-gradient(135deg, #4f46e5, #7c3aed) 1;
+}
+
+// Animation utilities
+.animate-fade-in {
+  animation: fadeIn 0.3s ease-out;
+}
+
+.animate-slide-up {
+  animation: slideUp 0.3s ease-out;
+}
+
+.animate-bounce-in {
+  animation: bounceIn 0.5s ease-out;
+}
+
+// Scrollbar utilities
+.scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(156, 163, 175, 0.5) transparent;
+
+  &::-webkit-scrollbar {
+    width: 0.5rem;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: #d1d5db;
+    border-radius: 9999px;
+
+    &:hover {
+      background: #9ca3af;
+    }
+  }
+}
+
+.scrollbar-hidden {
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+// Glass effect utilities
+.glass-blur {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.glass-blur-sm {
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+.glass-blur-lg {
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+// -----------------------------------------------------------------------------
+// Keyframe Animations
+// -----------------------------------------------------------------------------
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes bounceIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+  70% {
+    transform: scale(0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+// =============================================================================
+// TOAST NOTIFICATION STYLES
+// =============================================================================
+
+.toast-container {
+  .ngx-toastr {
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 12px;
+    color: #1f2937;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+    font-weight: 500;
+  }
+  
+  .toast-success {
+    background: rgba(34, 197, 94, 0.15);
+    border: 1px solid rgba(34, 197, 94, 0.3);
+    color: #166534;
+  }
+  
+  .toast-error {
+    background: rgba(239, 68, 68, 0.15);
+    border: 1px solid rgba(239, 68, 68, 0.3);
+    color: #991b1b;
+  }
+  
+  .toast-info {
+    background: rgba(59, 130, 246, 0.15);
+    border: 1px solid rgba(59, 130, 246, 0.3);
+    color: #1e40af;
+  }
+  
+  .toast-warning {
+    background: rgba(245, 158, 11, 0.15);
+    border: 1px solid rgba(245, 158, 11, 0.3);
+    color: #92400e;
+  }
+}
+
+// =============================================================================
+// THEME TOGGLE STYLES
+// =============================================================================
+
+.theme-toggle {
+  position: relative;
+  width: 3rem;
+  height: 1.5rem;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 0.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  cursor: pointer;
+  transition: all 0.3s ease;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0.125rem;
+    left: 0.125rem;
+    width: 1.25rem;
+    height: 1.25rem;
+    background: white;
+    border-radius: 50%;
+    transition: transform 0.3s ease;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  }
+
+  &.dark {
+    background: rgba(79, 70, 229, 0.3);
+
+    &::before {
+      transform: translateX(1.5rem);
+      background: #4f46e5;
+    }
+  }
+}
+
+// =============================================================================
+// ENHANCED TASK CARD STYLES
+// =============================================================================
+
+.task-card {
+  position: relative;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 12px;
+  padding: 1rem;
+  margin-bottom: 1rem;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  cursor: pointer;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  }
+
+  .task-priority {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+    border-radius: 12px 0 0 12px;
+
+    &.high { background: #ef4444; }
+    &.medium { background: #f59e0b; }
+    &.low { background: #22c55e; }
+  }
+
+  .task-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 0.75rem;
+
+    .task-title {
+      font-weight: 600;
+      color: #1f2937;
+      margin: 0;
+      font-size: 1rem;
+    }
+
+    .task-status {
+      padding: 0.25rem 0.75rem;
+      border-radius: 1rem;
+      font-size: 0.75rem;
+      font-weight: 500;
+
+      &.todo {
+        background: rgba(156, 163, 175, 0.2);
+        color: #4b5563;
+      }
+
+      &.in-progress {
+        background: rgba(59, 130, 246, 0.2);
+        color: #1e40af;
+      }
+
+      &.completed {
+        background: rgba(34, 197, 94, 0.2);
+        color: #166534;
+      }
+    }
+  }
+
+  .task-description {
+    color: #6b7280;
+    font-size: 0.875rem;
+    margin-bottom: 1rem;
+    line-height: 1.5;
+  }
+
+  .task-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    .task-assignee {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+
+      .avatar {
+        width: 1.5rem;
+        height: 1.5rem;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #4f46e5, #7c3aed);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 0.75rem;
+        font-weight: 600;
+      }
+
+      .name {
+        font-size: 0.75rem;
+        color: #6b7280;
+      }
+    }
+
+    .task-due-date {
+      font-size: 0.75rem;
+      color: #6b7280;
+
+      &.overdue {
+        color: #dc2626;
+        font-weight: 600;
+      }
+
+      &.due-soon {
+        color: #f59e0b;
+        font-weight: 600;
+      }
+    }
+  }
+}
+
+// =============================================================================
+// LOADING SKELETON STYLES
+// =============================================================================
+
+.skeleton {
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: loading 1.5s infinite;
+  border-radius: 4px;
+}
+
+.skeleton-text {
+  height: 1rem;
+  margin-bottom: 0.5rem;
+
+  &.skeleton-title {
+    height: 1.5rem;
+    width: 60%;
+  }
+
+  &.skeleton-subtitle {
+    height: 1rem;
+    width: 80%;
+  }
+
+  &.skeleton-line {
+    height: 0.75rem;
+    width: 100%;
+  }
+}
+
+.skeleton-avatar {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+}
+
+.skeleton-button {
+  height: 2.5rem;
+  width: 6rem;
+  border-radius: 0.5rem;
+}
+
+@keyframes loading {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+

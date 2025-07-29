@@ -11,6 +11,10 @@ import { AuthService, User } from '../../auth/auth';
   imports: [RouterLink, RouterLinkActive, CommonModule]
 })
 export class Sidebar {
+getTaskCount(): number {
+  // Return a mock value for now - replace with actual task count from your service
+  return 7;
+}
   isCollapsed = false;
   showMobileMenu = false;
   
